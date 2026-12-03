@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect x="0" y="0" width="600" height="600" fill="#E6E6E6"/>
+  <rect x="16" y="16" width="568" height="568" fill="none" stroke="#013362" stroke-width="12"/>
+  <text x="300" y="330" text-anchor="middle" font-family="Century Gothic, sans-serif"
+        font-size="100" font-weight="bold" fill="#013362">FAQ</text>
+</svg>

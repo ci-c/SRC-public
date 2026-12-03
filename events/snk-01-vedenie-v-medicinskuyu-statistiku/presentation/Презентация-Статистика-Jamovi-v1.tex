@@ -1,0 +1,1260 @@
+% Введение в медицинскую статистику - вводное заседание СНК, СЗГМУ
+% Практическая часть: Jamovi. Компиляция: lualatex ×2 (счётчик кадров)
+\documentclass[aspectratio=169]{beamer}
+
+\makeatletter
+\def\input@path{{theme/}}
+\makeatother
+\usetheme{SZGMU}
+
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setsansfont{Times New Roman}
+\setmainfont{Times New Roman}
+
+\usepackage[main=russian,english]{babel}
+
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{qrcode}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\hypersetup{pdftitle={Введение в медицинскую статистику},
+  pdfauthor={Проханин И.Р.}, hidelinks}
+
+\graphicspath{{assets/}}
+
+% -----------------------------------------------------------------------------
+% Тип слайда «полноэкранный скриншот» (только для этой презентации)
+%   \begin{screenslide}{Заголовок}{Файл скриншота}\end{screenslide}
+% Скриншот занимает весь слайд; заголовок и футер полупрозрачными прямоугольниками
+% накладываются поверх; комментарий размещается отдельно до скриншота.
+% -----------------------------------------------------------------------------
+\newenvironment{screenslide}[2]{%
+  \begin{frame}[plain]%
+    \begin{tikzpicture}[remember picture,overlay]
+      % Изображение по центру страницы, ровно по ширине слайда, без обрезки
+      \node[anchor=center,inner sep=0pt] at (current page.center)
+        {\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio]{#2}};
+      % Заголовок: компактная полупрозрачная плашка поверх скриншота
+      \node[anchor=north west,xshift=0.35cm,yshift=-0.18cm,
+            fill=white,fill opacity=0.85,text opacity=1,
+            inner sep=2.2pt,font=\footnotesize\bfseries,text=uniblue]
+        at (current page.north west) {#1};
+      % Футер: три компактные полупрозрачные плашки в штатных местах
+      \node[anchor=south west,xshift=0.5cm,yshift=0.1cm,
+            fill=white,fill opacity=0.75,text opacity=1,
+            inner sep=1.2pt,font=\tiny,text=black!65]
+        at (current page.south west) {\insertshortauthor};
+      \node[anchor=south,yshift=0.1cm,
+            fill=white,fill opacity=0.75,text opacity=1,
+            inner sep=1.2pt,font=\tiny,text=black!65]
+        at (current page.south) {\insertshorttitle};
+      \node[anchor=south east,xshift=-0.5cm,yshift=0.1cm,
+            fill=white,fill opacity=0.75,text opacity=1,
+            inner sep=1.2pt,font=\tiny,text=black!65]
+        at (current page.south east) {\insertframenumber/\inserttotalframenumber};
+    \end{tikzpicture}
+  \end{frame}%
+}{}
+
+% -----------------------------------------------------------------------------
+% Титульный и контактный слайды оформлены по дизайну презентации P-11:
+% тёмно-синий фон, горизонтальный логотип вуза с названием
+% -----------------------------------------------------------------------------
+\newcommand{\workshoptitleslide}{%
+  {%
+    \setbeamercolor{background canvas}{bg=uniblue}%
+    \setbeamertemplate{footline}{}%
+    \begin{frame}[plain]
+      \color{white}%
+      \vfill
+      \begin{center}
+        \includegraphics[width=0.55\textwidth]{logo_h_white.png}\par\vspace{1.2em}
+        {\large\bfseries Введение в медицинскую статистику\par}
+        \vspace{0.8em}
+        {\scriptsize Проханин Иван Русланович\par}
+        \vspace{0.15em}
+        {\scriptsize староста СНК кафедры медицинской информатики и физики\par}
+        \vspace{0.15em}
+        {\scriptsize Совместно со СНК кафедры педиатрии и детской кардиологии СЗГМУ им. И.И. Мечникова\par}
+        \vspace{0.4em}
+        {\scriptsize Санкт-Петербург, 2026\par}
+      \end{center}
+      \vfill
+    \end{frame}
+  }%
+}
+
+\newcommand{\workshopcontacts}{%
+  {%
+    \setbeamercolor{background canvas}{bg=uniblue}%
+    \setbeamercolor{normal text}{fg=white}%
+    \setbeamertemplate{footline}{%
+      \begingroup%
+      \color{white}%
+      \vskip0pt%
+      \hbox to \paperwidth{\hskip2em\color{white!50}\leaders\hrule height 0.4pt\hskip0pt plus 1fill\hskip2em}%
+      \vskip0.6em%
+      \hbox to \paperwidth{%
+        \hskip2em%
+        \includegraphics[width=0.35\textwidth]{logo_h_white.png}%
+        \hfill%
+        {\small\raisebox{0.4cm}{www.szgmu.ru}}%
+        \hskip2em%
+      }%
+      \vskip0.8em%
+      \endgroup%
+    }%
+    \begin{frame}
+      \color{white}%
+      \vfill
+      \begin{center}
+        {\LARGE\bfseries Спасибо за внимание\par}%
+        \vspace{1.1em}%
+        {\tiny
+          Проханин~И.\,Р. \hspace{0.8em}
+          \raisebox{-0.2ex}{\includegraphics[height=1.5ex]{icon_mail.pdf}}\hspace{0.35em}wbmnmn@gmail.com \hspace{0.8em}
+          \raisebox{-0.2ex}{\includegraphics[height=1.5ex]{icon_orcid.pdf}}\hspace{0.35em}ORCID: 0009-0004-5142-3975 \hspace{0.8em}
+          \raisebox{-0.2ex}{\includegraphics[height=1.5ex]{icon_telegram.pdf}}\hspace{0.35em}@hr\_5g\par}%
+      \end{center}
+      \vfill
+    \end{frame}
+  }%
+}
+
+% -----------------------------------------------------------------------------
+% Данные титульного листа
+% -----------------------------------------------------------------------------
+% TODO: репозиторий ещё не опубликован. После публикации заменить URL
+% на реальный и перекомпилировать PDF (lualatex ×2).
+\newcommand{\RepoURL}{https://github.com/ci-c/SNK-jamovi}
+\newcommand{\JamoviURL}{https://www.jamovi.org/}
+\newcommand{\DataURL}{https://archive.ics.uci.edu/dataset/45/heart+disease}
+\newcommand{\AskLLMURL}{https://scchen.com/project/askllm-jamovi/}
+
+\title[Введение в медицинскую статистику]{Введение в медицинскую статистику}
+\author[И. Р. Проханин]{Проханин Иван Русланович, староста СНК кафедры медицинской информатики и физики}
+\date{Санкт-Петербург, 2026}
+
+% -----------------------------------------------------------------------------
+% Слайды
+% -----------------------------------------------------------------------------
+\begin{document}
+
+\workshoptitleslide
+
+\begin{frame}{Материалы заседания}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.42\linewidth}
+      \centering
+      \qrcode[height=3.6cm]{\RepoURL}
+    \column{0.54\linewidth}
+      \begin{itemize}
+        \item Презентация, сценарий и датасет хранятся в репозитории заседания.
+        \item QR-код расположен на слайде, ссылка продублирована в посте.
+      \end{itemize}
+      \vspace{0.3cm}
+      {\footnotesize \url{\RepoURL}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[plain]{План заседания}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\linewidth}
+      \begin{itemize}
+        \item Данные, описание и проверка предпосылок занимают слайды 9--22.
+        \item Сравнение групп, связи и графики занимают слайды 23--51.
+      \end{itemize}
+    \column{0.47\linewidth}
+      \begin{itemize}
+        \item Байесовский статистический вывод занимает слайды 52--65.
+        \item Чтение статьи, ИИ и итоги занимают слайды 66--94.
+      \end{itemize}
+  \end{columns}
+  \vspace{0.4cm}
+  \begin{block}{Формат}
+    Формально указан формат одного заседания на 60 минут. Материал подготовлен с запасом; редактура и урезание будут выполнены позже. Ведущий демонстрирует действия, слушатели повторяют их.
+  \end{block}
+\end{frame}
+
+\section{Введение}
+
+\begin{frame}{Статистика служит языком научных результатов}
+  \begin{itemize}
+    \item Статистика выступает \textbf{языком}, на котором наука сообщает результаты.
+    \item Рассматриваются инструменты получения таблицы и её чтения.
+  \end{itemize}
+  \begin{block}{К концу заседания}
+    К концу заседания слушатель открывает Jamovi, рассчитывает показатели и тесты, читает $p$-значение и доверительный интервал.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Возможности Jamovi и установка программы}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.46\linewidth}
+      \begin{block}{Возможности программы}
+        \begin{itemize}
+          \item Программа распространяется бесплатно, её исходный код открыт.
+          \item Работа выполняется через меню, поэтому знание языка R не требуется.
+          \item Программа формирует таблицы, готовые к переносу в статью.
+        \end{itemize}
+      \end{block}
+    \column{0.46\linewidth}
+      \begin{block}{Установка}
+        \begin{itemize}
+          \item Установщик доступен на странице \footnotesize\texttt{www.jamovi.org/download.html}.
+          \item Поддерживаются Windows, macOS и Linux; для Linux используется flatpak.
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{screenslide}{Страница загрузки Jamovi содержит ссылку Download Desktop}{jamovi-download-page.png}\end{screenslide}
+
+\begin{frame}{Ссылки для скачивания программы и данных}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\linewidth}
+      \centering
+      \qrcode[height=2.2cm]{\JamoviURL}\par\vspace{0.2cm}
+      {\small \url{\JamoviURL}}
+    \column{0.47\linewidth}
+      \centering
+      \qrcode[height=2.2cm]{\DataURL}\par\vspace{0.2cm}
+      {\small \url{\DataURL}}
+  \end{columns}
+\end{frame}
+
+\section{Данные}
+
+\begin{screenslide}{После импорта в Jamovi отображаются 303 пациента и 14 колонок}{jamovi-data-view.png}\end{screenslide}
+
+\begin{frame}{Какие переменные содержатся в наборе данных}
+  \footnotesize
+  \begin{itemize}
+    \item К непрерывным переменным относятся \texttt{age}, \texttt{trestbps}, \texttt{chol}, \texttt{thalach} и \texttt{oldpeak}.
+    \item К категориальным переменным относятся \texttt{sex}, \texttt{cp}, \texttt{fbs}, \texttt{restecg}, \texttt{exang}, \texttt{slope}, \texttt{ca}, \texttt{thal} и \texttt{target}.
+    \item Переменная \texttt{cp} имеет четыре уровня, \texttt{slope} является порядковой, \texttt{ca} является счётной величиной, а исход \texttt{target} принимает значение 1 при наличии болезни и 0 при её отсутствии.
+  \end{itemize}
+  \begin{block}{Открытые данные}
+    Набор данных UCI Heart Disease содержит 303 пациента. Персональные данные пациентов в работе не используются.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Подготовка данных в Jamovi}
+  \begin{block}{Операции}\footnotesize
+    \begin{itemize}
+      \item Фильтр отбирает строки по условию и сохраняет исходные данные.
+      \item Перекодирование создаёт новые категории на основе существующих кодов.
+      \item Вычисленная переменная получает значение по формуле из других колонок.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Типы измерений}\footnotesize
+    Документация Jamovi описывает measure type как подсказку. В большинстве анализов программа приводит переменную к нужному типу, а явная установка типа упрощает проверку данных.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Пропуски и словарь данных}
+  \begin{block}{Механизмы пропусков}\scriptsize
+    \begin{itemize}
+      \item MCAR означает, что вероятность пропуска не зависит от наблюдаемых и ненаблюдаемых значений.
+      \item MAR означает, что вероятность пропуска зависит от наблюдаемых переменных.
+      \item MNAR означает, что вероятность пропуска зависит от ненаблюдаемых значений.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Способы обработки}\scriptsize
+    Выбор способа зависит от механизма пропусков, объёма неполноты и модели анализа. Исключение неполных наблюдений может быть неэффективным и смещённым. Простая замена средним или медианой не сохраняет неопределённость. Множественное вменение требует правдоподобной модели и анализа чувствительности.
+  \end{block}
+  \begin{block}{Словарь данных}\scriptsize
+    Ключ содержит название колонки, тип, единицы измерения, допустимые значения и правило кодировки пропусков.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Типы переменных задаются до выполнения тестов}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\linewidth}
+      \begin{block}{Номинальные переменные содержат коды-подписи}\small
+        \texttt{sex}, \texttt{cp}, \texttt{fbs}, \texttt{restecg},\\
+        \texttt{exang}, \texttt{slope}, \texttt{ca}, \texttt{thal}, \texttt{target}
+      \end{block}
+      \begin{block}{Непрерывные переменные содержат числа}\small
+        \texttt{age}, \texttt{trestbps}, \texttt{chol}, \texttt{thalach}, \texttt{oldpeak}
+      \end{block}
+    \column{0.46\linewidth}
+      \centering\includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{variables_types.png}
+  \end{columns}
+  \begin{block}{Обязательный шаг}\footnotesize
+    В Jamovi откройте вкладку \texttt{Variables}, выберите строку переменной и установите \texttt{Measure type = Nominal}. При сохранении числового типа переменная \texttt{sex} недоступна как группирующая, а переменная \texttt{cp} получает бессмысленное среднее.
+  \end{block}
+\end{frame}
+
+\section{Описательная статистика}
+
+\begin{frame}{Описательная статистика описывает центр и разброс}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.46\linewidth}
+      \begin{block}{Центр}
+        \begin{itemize}
+          \item Среднее значение применяется при симметричном распределении.
+          \item Медиана применяется при скошенном распределении и выбросах.
+        \end{itemize}
+      \end{block}
+    \column{0.46\linewidth}
+      \begin{block}{Разброс}
+        \begin{itemize}
+          \item Стандартное отклонение указывается вместе со средним.
+          \item Межквартильный размах указывается вместе с медианой.
+        \end{itemize}
+      \end{block}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{block}{Ключевое положение}
+    Разброс дополняет среднее: одинаковые средние значения могут соответствовать разным данным.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Как рассчитать описательные показатели в Jamovi}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\linewidth}
+      \begin{enumerate}
+        \item Раздел \texttt{Exploration} содержит \texttt{Descriptives}.
+        \item Переменные \texttt{age}, \texttt{chol} и \texttt{thalach} переносятся в поле \texttt{Variables}.
+        \item В разделе \texttt{Statistics} включите Mean, SD, Median, Min и Max. Для квартилей задайте Percentiles равными 25 и 75.
+      \end{enumerate}
+    \column{0.43\linewidth}
+      \centering\includegraphics[width=\linewidth,height=6.2cm,keepaspectratio]{desc_table.png}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Описательный результат записывают одной формулировкой}
+  \begin{block}{Готовая формула}
+    «Возраст пациентов составил \textbf{54,4 $\pm$ 9,0 года} ($n = 303$)». Медиана и межквартильный размах приведены отдельно при необходимости.
+  \end{block}
+  \begin{itemize}
+    \item Среднее и стандартное отклонение указывают при симметричном распределении.
+    \item Медиану и межквартильный размах указывают при скошенном распределении или выбросах.
+    \item Объём выборки указывается в каждой формулировке.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Асимметрия, эксцесс и преобразования}
+  \begin{block}{Показатели}\footnotesize
+    Асимметрия описывает несимметричность распределения, а эксцесс описывает тяжесть хвостов. Стандартная ошибка асимметрии приблизительно равна $\sqrt{6/n}$, стандартная ошибка эксцесса также приблизительно равна $\sqrt{24/n}$.
+  \end{block}
+  \begin{block}{Преобразование}\footnotesize
+    Логарифмирование $y'=\ln(y)$ применяется к положительным значениям при правосторонней асимметрии. После преобразования распределение становится ближе к нормальному, а вывод относится к логарифмированной шкале.
+  \end{block}
+  \begin{block}{Обозначения}\tiny
+    $n$ — объём выборки; $y$ и $y'$ — исходное и преобразованное значения переменной.
+  \end{block}
+\end{frame}
+
+\section{Нормальность}
+
+\begin{frame}{Проверка нормальности в Jamovi с помощью критерия Шапиро--Уилка}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\linewidth}
+      \begin{enumerate}
+        \item Раздел \texttt{Exploration} содержит \texttt{Descriptives}.
+        \item Переменные \texttt{thalach} и \texttt{oldpeak} переносятся в поле \texttt{Variables}.
+        \item В разделе \texttt{Statistics} включите \texttt{Normality}.
+      \end{enumerate}
+      \begin{block}{Что читается}
+        Критерий возвращает статистику $W$ и $p$-значение для каждой переменной. При $p < 0{,}001$ гипотеза о нормальности отвергается, после чего рассматриваются гистограмма и Q-Q-график.
+      \end{block}
+    \column{0.44\linewidth}
+      \centering\includegraphics[width=\linewidth,height=5.5cm,keepaspectratio]{norm_table.png}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Выбор критерия зависит от вопроса и предпосылок модели}
+  \begin{block}{Как выбирать критерий}\footnotesize
+    Выбор метода определяется исследовательским вопросом, типом исхода, дизайном и предпосылками конкретной модели. Нормальность оценивают применительно к этой модели и графическому анализу. Результат критерия Шапиро--Уилка нельзя использовать как единственное правило выбора.
+  \end{block}
+  \begin{block}{Предпосылки конкретных методов}\footnotesize
+    Независимый $t$-тест требует независимых наблюдений, оценки выбросов и распределения исхода внутри групп. Парный $t$-тест оценивает распределение парных разностей. Корреляция Пирсона предполагает линейность и чувствительна к выбросам. Регрессия оценивает линейность, гомоскедастичность и структуру остатков.
+  \end{block}
+\end{frame}
+
+\section{Сравнение групп}
+
+\begin{frame}{Выборки бывают связанными и несвязанными}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.46\linewidth}
+      \begin{block}{Несвязанные выборки содержат разных пациентов}
+        \begin{itemize}
+          \item Разные пациенты образуют несвязанные выборки, например группы по полу.
+          \item \texttt{Independent Samples T-Test}
+        \end{itemize}
+      \end{block}
+    \column{0.46\linewidth}
+      \begin{block}{Связанные выборки содержат повторные измерения}
+        \begin{itemize}
+          \item Одни и те же пациенты с измерениями до и после образуют связанные выборки.
+          \item \texttt{Paired Samples T-Test}
+        \end{itemize}
+      \end{block}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{block}{Выбор критерия определяется тремя вопросами}
+    Сколько групп? Независимы ли группы? Нормально ли распределение?
+  \end{block}
+\end{frame}
+
+\begin{screenslide}{Independent Samples T-Test: сравнение chol по sex}{tt8.png}\end{screenslide}
+
+\begin{frame}{Как читать результат t-критерия}
+  \begin{itemize}
+    \item Классический $t$-тест с объединённой дисперсией даёт $t = 3{,}54$, $df = 301$, $p < 0{,}001$; 95\% доверительный интервал разности равен [9,8; 34,5] мг/дл.
+    \item Основным является тест Уэлча независимо от критерия Левена; Левен описывает неоднородность дисперсий. разность средних 22,15 мг/дл, $t = 3{,}06$, $df \approx 136{,}37$, $p = 0{,}00263$, 95\% доверительный интервал [7,9; 36,4] мг/дл.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Что показывает p-значение}
+  \begin{block}{Определение}
+    $p$-значение — вероятность при условии истинности нулевой гипотезы и заданной статистической модели получить наблюдаемое значение статистики критерия или более экстремальное значение.
+  \end{block}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.46\linewidth}
+      \begin{block}{Смысл p-значения}
+        \begin{itemize}
+          \item $p$-значение описывает данные при нулевой гипотезе и модели.
+          \item $p$ не равно вероятности истинности $H_0$ и не измеряет величину эффекта.
+        \end{itemize}
+      \end{block}
+    \column{0.46\linewidth}
+      \begin{block}{Свойства p-значения}
+        \begin{itemize}
+          \item $p$-значение используют для решения об отвержении нулевой гипотезы.
+          \item $p$-значение зависит от объёма выборки.
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Доверительный интервал показывает согласующиеся значения}
+  \begin{block}{Смысл формулы}
+    95\% доверительный интервал получен процедурой, которая при многократном повторении исследования накрывает истинное значение параметра примерно в 95\% случаев при выполнении предпосылок.
+  \end{block}
+  \begin{itemize}
+    \item Для того же критерия доверительный интервал разности, не пересекающий ноль, соответствует значимому различию.
+    \item Более узкий интервал соответствует более точной оценке. Разность 22,15 мг/дл равна около 0,57 ммоль/л; $d$ Коэна равен 0,44, $g$ Хеджеса равен 0,44.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Памятка по выбору критерия}
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{0.9}
+  \begin{tabular}{@{}p{3.4cm}p{3.4cm}p{4.6cm}@{}}
+    \toprule
+    \rowcolor{uniblue}
+    \textcolor{white}{\textbf{Задача}} & \textcolor{white}{\textbf{Данные / группы}} & \textcolor{white}{\textbf{Тест (Jamovi)}}\\
+    \midrule
+    Сравнить 2 группы & непрерывный исход, независимые группы & Independent T-Test (Welch)\\
+    \rowcolor{unilightblue!50}
+    Сравнить 2 группы & ранговый исход или выраженные выбросы & Mann--Whitney U\\
+    Сравнить «до / после» & непрерывные парные разности & Paired T-Test\\
+    \rowcolor{unilightblue!50}
+    Сравнить «до / после» & ранговые парные разности & Wilcoxon signed-rank\\
+    Сравнить 3+ группы & непрерывный исход, независимые группы & One-Way ANOVA\\
+    \rowcolor{unilightblue!50}
+    Связь двух переменных & линейная связь непрерывных величин & Pearson correlation\\
+    Связь двух переменных & монотонная ранговая связь & Spearman correlation\\
+    \rowcolor{unilightblue!50}
+    Сравнение по группе (фактор) & одна непрерывная, одна категориальная & t-тест / ANOVA\\
+    Ассоциация категорий & обе категориальные (частоты) & Chi-square test\\
+    \rowcolor{unilightblue!50}
+    Прогноз & зависимая непрерывная & Linear regression\\
+    Прогноз & зависимая переменная принимает значения «да» или «нет» & Logistic regression\\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Величина эффекта, мощность и объём выборки}
+  \begin{block}{Величина эффекта}\footnotesize
+    $d$ Коэна равен $(\bar{x}_1-\bar{x}_2)/s$, а $g$ Хеджеса включает поправку на размер выборки. Величина эффекта дополняет $p$-значение и позволяет судить о практической значимости различия.
+  \end{block}
+  \begin{block}{Мощность}\footnotesize
+    Мощность равна $1-\beta$ и представляет вероятность отвергнуть нулевую гипотезу при заданном эффекте. Объём выборки рассчитывается по ожидаемому эффекту, мощности и уровню значимости.
+  \end{block}
+  \begin{block}{Обозначения}\tiny
+    $\bar{x}_1$ и $\bar{x}_2$ — средние групп; $s$ — объединённое стандартное отклонение; $J$ — поправка Хеджеса; $\beta$ — вероятность ошибки второго рода.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Дополнительные критерии для средних}
+  \footnotesize
+  \begin{tabular}{@{}p{4cm}p{8.4cm}@{}}
+    \hline
+    \textbf{Критерий} & \textbf{Что сравнивает} \\ \hline
+    Одновыборочный $t$-тест & Среднее одной выборки с фиксированным значением; $t=(\bar{x}-\mu_0)/(s/\sqrt{n})$ \\
+    Парный $t$-тест & Разности парных измерений с нулём \\
+    Манн--Уитни & Ранги двух несвязанных выборок \\
+    Уилкоксон & Ранги парных разностей \\
+    ANOVA & Средние трёх и более групп; $F=MS_{\text{между}}/MS_{\text{внутри}}$ \\
+    \hline
+  \end{tabular}
+  \begin{block}{Обозначения}\tiny
+    $\bar{x}$ — выборочное среднее; $\mu_0$ — проверяемое значение; $s$ — стандартное отклонение; $n$ — объём выборки; $MS$ — средний квадрат.
+  \end{block}
+\end{frame}
+
+\section{Корреляция и регрессия}
+
+\begin{frame}{Корреляция возраста и максимальной ЧСС равна $-0{,}39$}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\linewidth}
+      \begin{block}{Выполнено в Jamovi}
+        В Jamovi открыт раздел \texttt{Regression} и выбран \texttt{Correlation Matrix}. Переменные \texttt{thalach}, \texttt{age} и \texttt{chol} включены в анализ. Рассчитаны корреляции Пирсона и Спирмена.
+      \end{block}
+      \small При $n = 303$ получено $r = -0{,}39$, $p < 0{,}001$: связь умеренная, направление отрицательное.
+    \column{0.46\linewidth}
+      \centering\includegraphics[width=\linewidth]{corr_table.png}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Как интерпретировать коэффициент корреляции}
+  \begin{itemize}
+    \item Коэффициент $r$ принимает значения от $-1$ до $+1$. Знак определяет направление связи, модуль характеризует её силу.
+    \item Для переменных \texttt{thalach} и \texttt{age} коэффициент равен $-0{,}39$; с возрастом максимальная ЧСС снижается.
+    \item Корреляция Пирсона оценивает линейную связь и чувствительна к выбросам. Корреляция Спирмена оценивает монотонную ранговую связь.
+  \end{itemize}
+  \begin{alertblock}{Корреляция не устанавливает причинность}
+    Общая причина может создавать связь между переменными.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Линейная регрессия связывает возраст и максимальную ЧСС}
+  \centering\footnotesize
+  \begin{tabular}{lccccc}
+    \textbf{Предиктор} & $B$ & $SE$ & $t$ & $p$ & 95\% CI \\ \hline
+    Intercept & 207,97 & 7,78 & 26,72 & $<0{,}001$ & [192,65; 223,29] \\
+    \texttt{age} & $-1{,}02$ & 0,13 & $-7{,}58$ & $<0{,}001$ & [$-1{,}28$; $-0{,}75$] \\
+    \texttt{sex} & $-4{,}30$ & 2,60 & $-1{,}66$ & $0{,}099$ & [$-9{,}42$; 0,81]
+  \end{tabular}
+  \par\vspace{0.3cm}
+  \begin{block}{Как читать таблицу}
+    Модель имеет $R^2 = 0{,}16$. Каждый год возраста связан со снижением максимальной ЧСС на 1,02 удара в минуту.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Как записать результат регрессии в статье}
+  \begin{block}{Пример}
+    «При одинаковом значении пола увеличение возраста на один год ассоциировано со снижением ожидаемой максимальной ЧСС приблизительно на 1,02 уд/мин: $B = -1{,}02$ (95\% CI $-1{,}28$; $-0{,}75$), $p < 0{,}001$».
+  \end{block}
+  \begin{alertblock}{Осторожно}
+    Причинные выводы требуют соответствующего дизайна исследования.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Множественная регрессия и конфайндинг}
+  \begin{block}{Модель}\footnotesize
+    Множественная регрессия включает несколько предикторов: $Y=\beta_0+\beta_1X_1+\beta_2X_2+\varepsilon$. Коэффициент $\beta_1$ описывает связь $X_1$ с $Y$ при фиксированном значении $X_2$.
+  \end{block}
+  \begin{block}{Конфайндинг}\footnotesize
+    Конфайндинг возникает, когда переменная является общей причиной экспозиции и исхода. Изменение коэффициента при добавлении переменной служит диагностическим признаком, но само по себе не доказывает конфайндинг. Сравнение моделей до и после добавления показывает величину смещения.
+  \end{block}
+  \begin{block}{Обозначения}\tiny
+    $Y$ — отклик; $\beta_0$ — свободный член; $\beta_1$ и $\beta_2$ — коэффициенты; $X_1$ и $X_2$ — предикторы; $\varepsilon$ — случайная ошибка.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Проверки регрессии и интервал корреляции}
+  \begin{block}{Гомоскедастичность}\footnotesize
+    Гомоскедастичность означает постоянство разброса остатков во всём диапазоне предиктора. На графике остатков проверяют отсутствие воронки и систематических дуг.
+  \end{block}
+  \begin{block}{Интервал для $r$}\footnotesize
+    Доверительный интервал для $r$ строят через преобразование Фишера $z=\frac{1}{2}\ln\frac{1+r}{1-r}$; $SE_z=1/\sqrt{n-3}$, границы $z\pm1{,}96\,SE_z$ возвращают на шкалу $r$ через $\tanh$. Интервал рассчитывают на шкале $z$, после чего границы возвращают к шкале $r$.
+  \end{block}
+  \begin{block}{Обозначения}\tiny
+    $r$ — коэффициент корреляции; $z$ — значение после преобразования Фишера.
+  \end{block}
+\end{frame}
+
+\section{Категориальные данные}
+
+\begin{frame}{Таблица сопряжённости связывает cp и target}
+  \centering
+  \begin{tabular}{lccc}
+    \textbf{Критерий} & $\chi^2$ & $df$ & $p$ \\ \hline
+    Pearson & 81,82 & 3 & $<0{,}001$
+  \end{tabular}
+  \par\vspace{0.3cm}
+  \begin{block}{Проверка и вывод}
+    Минимальная ожидаемая частота равна 10,55 и превышает 5. $V$ Крамера равен 0,52. Квалификация силы связи зависит от предметной области и структуры таблицы.
+  \end{block}
+  \begin{block}{Обозначения}\tiny
+    $\chi^2$ — статистика критерия; $df$ — число степеней свободы; $V$ — коэффициент Крамера.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Как интерпретировать критерий хи-квадрат}
+  \begin{itemize}
+    \item Статистика $\chi^2$, числа степеней свободы и $p$-значение интерпретируются по тем же правилам, что и результат t-критерия.
+    \item При более чем 20\% ячеек с ожидаемой частотой менее 5 или одной менее 1 применяется точный критерий.
+    \item $V$ Крамера измеряет силу связи между категориальными признаками и принимает значения от 0 до 1.
+  \end{itemize}
+  \begin{block}{Знакомые понятия}
+    Изменяется только вид таблицы; $p$-значение, значимость и величина эффекта сохраняют тот же смысл.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Точный критерий и логистическая регрессия}
+  \begin{block}{Критерий Фишера}\footnotesize
+    Точный критерий Фишера применяется при малых ожидаемых частотах в таблице сопряжённости. Он рассчитывает вероятность наблюдаемой и более крайних таблиц при фиксированных маргинальных суммах.
+  \end{block}
+  \begin{block}{Логистическая регрессия}\footnotesize
+    Логистическая модель описывает вероятность бинарного исхода: $\ln\frac{p}{1-p}=\beta_0+\beta_1X$. Экспонента коэффициента даёт отношение шансов $OR=\exp(\beta_1)$.
+  \end{block}
+  \begin{block}{Обозначения}\tiny
+    $p$ — вероятность события; $\beta_0$ и $\beta_1$ — коэффициенты модели; $X$ — предиктор; $OR$ — отношение шансов.
+  \end{block}
+\end{frame}
+
+\section{Графики}
+
+\begin{frame}{Ящичная диаграмма: группы и разброс}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\linewidth}
+      \includegraphics[width=\linewidth,height=6cm,keepaspectratio]{plot_boxplot.png}
+    \column{0.48\linewidth}
+      \begin{block}{Что где}\scriptsize
+        Ось $X$ показывает группы \texttt{target}: отсутствие и наличие болезни. Ось $Y$ показывает уровень холестерина в мг/дл. Линия внутри ящика задаёт медиану, ящик показывает межквартильный размах, а отдельные точки показывают выбросы.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Диаграмма рассеяния: возраст и максимальная ЧСС}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\linewidth}
+      \includegraphics[width=\linewidth,height=6cm,keepaspectratio]{plot_scatter.png}
+    \column{0.48\linewidth}
+      \begin{block}{Что где}\scriptsize
+        Ось $X$ показывает возраст в годах, а ось $Y$ показывает максимальную частоту сердечных сокращений в ударах в минуту. Каждая точка соответствует одному пациенту. Линия регрессии показывает направление связи.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Гистограмма: распределение возраста}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\linewidth}
+      \includegraphics[width=\linewidth,height=6cm,keepaspectratio]{plot_histogram.png}
+    \column{0.48\linewidth}
+      \begin{block}{Что где}\scriptsize
+        Ось $X$ показывает возраст в годах, а ось $Y$ показывает число пациентов. Высота столбца задаёт частоту попадания наблюдений в интервал. Гистограмма показывает форму распределения.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Кривые Каплана--Мейера: время до события}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\linewidth}
+      \includegraphics[width=\linewidth,height=6cm,keepaspectratio]{km_schematic.png}
+    \column{0.43\linewidth}
+      \begin{block}{Что где}\footnotesize
+        Ось $X$ показывает время после начала наблюдения, а ось $Y$ показывает долю пациентов без события. Каждый уступ кривой соответствует событию, а вертикальные отметки показывают цензурирование. Медиана времени до события считывается по пересечению кривой с уровнем 0,5.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Форест-плот: эффекты исследований}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\linewidth}
+      \includegraphics[width=\linewidth,height=6cm,keepaspectratio]{forest_schematic.png}
+    \column{0.43\linewidth}
+      \begin{block}{Что где}\footnotesize
+        Ось $X$ показывает величину эффекта, а каждая строка соответствует исследованию. Точка задаёт оценку эффекта, линия показывает 95\% доверительный интервал. Вертикальная линия нуляотделяет отсутствие эффекта, а ромб показывает объединённую оценку.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{График остатков: проверка модели}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\linewidth}
+      \includegraphics[width=\linewidth,height=6cm,keepaspectratio]{residuals_schematic.png}
+    \column{0.43\linewidth}
+      \begin{block}{Что где}\footnotesize
+        Ось $X$ показывает предсказанные значения, а ось $Y$ показывает остатки. Точки должны располагаться вокруг нуля без воронки и систематических дуг. Воронка указывает на нарушение гомоскедастичности.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{ROC-кривая: точность бинарного классификатора}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\linewidth}
+      \includegraphics[width=\linewidth,height=6cm,keepaspectratio]{roc_schematic.png}
+    \column{0.48\linewidth}
+      \begin{block}{Что где}\footnotesize
+        Ось $X$ показывает долю ложноположительных результатов, а ось $Y$ показывает долю истинноположительных результатов. Каждая точка кривой соответствует порогу принятия решения. Площадь под кривой описывает качество классификации, а пунктирная диагональ соответствует случайному угадыванию.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Подпись графика содержит обязательные элементы}
+  \begin{itemize}
+    \item Подпись содержит оси $X$ и $Y$, заголовок и единицы измерения.
+    \item В Jamovi эти элементы задаются в разделе \texttt{Plot \& Axis Titles}.
+  \end{itemize}
+\end{frame}
+
+
+\section{Байесовский статистический вывод}
+
+\begin{frame}{Частотный критерий и байесовский статистический вывод задают разные вопросы}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\linewidth}
+      \begin{block}{Частотный тест}\footnotesize
+        «Насколько неожиданны данные, если $H_0$ верна?»\\
+        $p = P(|T| \ge |t_{\text{набл}}| \mid H_0)$.
+      \end{block}
+    \column{0.48\linewidth}
+      \begin{block}{Байесовский вывод}\footnotesize
+        «Во сколько раз данные согласуются с $H_1$ лучше, чем с $H_0$?»\\
+        $\text{BF}_{10} = p(D\mid H_1)/p(D\mid H_0)$.
+      \end{block}
+  \end{columns}
+  \begin{block}{Главное отличие}\footnotesize
+    $p$-значение описывает данные при нулевой гипотезе, а байесовский фактор обновляет априорные шансы. Вертикальная черта в формуле читается как «при условии», а неравенство задаёт наблюдаемое и более крайние значения статистики.
+  \end{block}
+  \begin{block}{Обозначения}\tiny
+    $T$ — статистика; $t_{\text{набл}}$ — наблюдаемое значение; $H_0,H_1$ — гипотезы; $D$ — данные; $\mathrm{BF}_{10}$ — байесовский фактор.
+  \end{block}
+\end{frame}
+
+\begin{frame}{От априорного распределения к апостериорному}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.57\linewidth}
+      \includegraphics[width=0.72\linewidth]{bayes_prior_posterior.png}
+      \par\vspace{0.1cm}
+      {\scriptsize
+        \[p(\theta \mid D) \propto p(D \mid \theta)\,p(\theta)\]
+        $p(\theta \mid D)$ — апостериорное распределение;
+        $p(D \mid \theta)$ — функция правдоподобия;
+        $p(\theta)$ — априорное распределение.}
+    \column{0.41\linewidth}
+      \begin{block}{Три этапа вывода}\footnotesize
+        \begin{enumerate}
+          \item \textbf{Априорное распределение} описывает представления до наблюдения данных.
+          \item \textbf{Функция правдоподобия} отражает информацию в данных.
+          \item \textbf{Апостериорное распределение} описывает обновлённые представления.
+        \end{enumerate}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Шкала байесовского фактора}
+  \centering\includegraphics[width=0.96\linewidth]{bayes_bf_scale.png}
+  \vspace{0.2cm}
+  \begin{block}{Как читать}
+    При BF$_{10} = 10$ данные в 10 раз более согласованы с $H_1$, чем с $H_0$. При BF$_{10} < 1/3$ данные скорее согласуются с $H_0$. При BF $\approx 1$ данных недостаточно для вывода.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Байесовский фактор на данных датасета}
+  \begin{center}
+    \begin{tabular}{lccc}
+      \textbf{Переменная по \texttt{sex}} & $t$ & $p$ & BF$_{10}$ \\ \hline
+      \texttt{chol} & $3{,}54$ & $<0{,}001$ & $26{,}5$ \\
+      \texttt{thalach} & $-0{,}85$ & $0{,}399$ & $0{,}22$ \\
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Для \texttt{chol} получены сильные доказательства в пользу различий (BF$_{10} > 10$).
+    \item Для \texttt{thalach} значение BF$_{01} = 4{,}5$ указывает на умеренные доказательства \textbf{отсутствия} различий.
+    \item Направление разности — \texttt{sex=0} минус \texttt{sex=1}. Значения BF воспроизведены скриптом \texttt{scripts/verify\_bf.py} для объединённой дисперсии и априора JZS с $r = 0{,}707$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Байесовское оценивание параметров}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.57\linewidth}
+      \includegraphics[width=0.8\linewidth]{bayes_posterior_rope.png}
+    \column{0.41\linewidth}
+      \begin{block}{Проверяемые элементы}\scriptsize
+        \begin{itemize}
+          \item Апостериорное распределение показывает правдоподобные значения эффекта.
+          \item 95\% апостериорный интервал (credible interval, CrI) содержит 95\% апостериорной вероятности.
+          \item Область практической эквивалентности (ROPE) задаёт диапазон пренебрежимо малых значений эффекта.
+        \end{itemize}
+      \end{block}
+      \footnotesize Апостериорный интервал (CrI) по смыслу отличается от доверительного интервала.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Как сообщить результат байесовского анализа}
+  \begin{enumerate}
+    \item В отчёте указывается \textbf{тип теста и априор}: $t$-тест с априором Джеффриса--Зельнера--Сиоу (JZS) и априором Коши $r = 0{,}707$.
+    \item Дайте \textbf{байесовский фактор BF$_{10}$} (или BF$_{01}$) и расшифруйте сторону доказательств.
+    \item Для оценивания сообщаются \textbf{медиана и 95\% апостериорный интервал (CrI)}, а также отношение к ROPE.
+    \item Проверяется \textbf{чувствительность}: меняется ли вывод при другом априоре.
+  \end{enumerate}
+  \begin{block}{Частая ошибка}
+    Байесовский фактор является отношением маргинальных правдоподобий. BF$_{10}=26{,}5$ даёт апостериорную вероятность около 96\% только при априорных шансах 1:1.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Теорема Байеса в форме шансов}
+  \centering\includegraphics[width=0.96\linewidth]{bayes_odds.png}
+  \vspace{0.2cm}
+  \begin{block}{Формула}
+    Апостериорные шансы = Априорные шансы $\times$ BF$_{10}$.
+  \end{block}
+  \small Если априорные шансы равны 1:1, апостериорные шансы совпадают с байесовским фактором. При других априорных шансах байесовский фактор не равен итоговой вероятности гипотезы.
+\end{frame}
+
+\begin{frame}{Диагностический тест как априорная информация}
+  \centering\includegraphics[width=0.68\linewidth]{bayes_diagnostic.png}
+  \vspace{0.2cm}
+  \begin{block}{Что показывает схема}\footnotesize
+    При низкой распространённости даже чувствительный и специфичный тест даёт много ложноположительных результатов: прогностическая ценность положительного результата (PPV) составляет 15,4\%.
+  \end{block}
+  \footnotesize Аналогично априорное распределение задаёт исходные шансы гипотезы, а данные их обновляют.
+\end{frame}
+
+\begin{frame}{Чувствительность байесовского фактора к априору}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\linewidth}
+      \includegraphics[width=\linewidth]{bayes_prior_sensitivity.png}
+    \column{0.43\linewidth}
+      \begin{block}{Вывод}
+        При $t = 3{,}54$ и $n = 303$ вывод «сильные доказательства» сохраняется при $r$ от 0,3 до 1,5.
+      \end{block}
+      \small Априорное распределение указывается в отчёте, устойчивость вывода проверяется.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{$p$-значение и байесовский фактор при разном объёме выборки}
+  \centering\footnotesize
+  \begin{tabular}{lccc}
+    $n$ & $t$ & $p$ & BF$_{10}$ \\ \hline
+    30 & 1,10 & 0,283 & 0,41 \\
+    100 & 2,00 & 0,048 & 0,82 \\
+    300 & 3,46 & 0,0006 & 20,9
+  \end{tabular}
+  \par\vspace{0.3cm}
+  \begin{block}{Ключевой случай}
+    При $n = 100$ получено $p < 0{,}05$ и BF$_{10} = 0{,}82$. Значение около единицы означает, что данные слабо различают гипотезы; вывод в пользу $H_0$ требует большего BF$_{01}$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Байесовский фактор при последовательном накоплении данных}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\linewidth}
+      \includegraphics[width=\linewidth]{bayes_sequential.png}
+    \column{0.43\linewidth}
+      \begin{block}{Свойство BF}
+        Байесовский фактор остаётся отношением маргинальных правдоподобий. При априорах по умолчанию остановка по результату требует оговорок о калибровке.
+      \end{block}
+      \small Планирование объёма выборки всё равно необходимо.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Марковские цепи Монте-Карло (MCMC) и апостериорное распределение}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.56\linewidth}
+      \includegraphics[width=\linewidth]{bayes_mcmc.png}
+    \column{0.42\linewidth}
+      \begin{block}{Проверка сходимости}
+        \begin{itemize}
+          \item График траектории цепи не имеет тренда и участков застревания.
+          \item Несколько цепочек дают совпадающие распределения.
+          \item Эффективный размер выборки ESS достаточно велик как в основной массе, так и в хвостах распределения.
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Возможности байесовского вывода}
+  \begin{block}{Что даёт подход}\footnotesize
+    \begin{itemize}
+      \item Байесовское оценивание даёт полное распределение правдоподобных значений параметров и эффектов (Kruschke, 2013).
+      \item Априорное распределение может учитывать предыдущие находки; при неинформативном априоре данные определяют вывод (Kruschke, 2013).
+      \item Байесовский фактор оценивает относительные доказательства для $H_0$ и $H_1$, включая доказательства в пользу $H_0$ (Wagenmakers et al., 2018, Part I).
+      \item Доказательства можно отслеживать по мере накопления данных без заранее фиксированного плана остановки (Wagenmakers et al., 2018, Part I).
+      \item Правило HDI+ROPE позволяет практически принять нулевое значение при высокой точности оценки (Kruschke, 2013, 2018).
+    \end{itemize}
+  \end{block}
+  \begin{block}{Источники}\tiny
+    Kruschke J. K. Bayesian estimation supersedes the $t$ test. J Exp Psychol Gen, 2013; Kruschke J. K. Rejecting or accepting parameter values in Bayesian estimation, 2018; Wagenmakers E.-J. et al. Bayesian inference for psychology. Part I, 2018.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Ограничения байесовского статистического вывода}
+  \begin{block}{Что требует внимания}
+    \begin{itemize}
+      \item Выбор априорного распределения субъективен и влияет на результат при малом объёме выборки.
+      \item Вычисления на основе марковских цепей Монте-Карло требуют проверки сходимости.
+      \item Байесовский фактор дополняет оценку дизайна, качества данных и клинического смысла.
+      \item Отчёт без указания априора и анализа чувствительности невоспроизводим.
+    \end{itemize}
+  \end{block}
+  \small Корректная формулировка: «при заданном априоре BF$_{10} = 26{,}5$; вывод устойчив к изменению априора».
+\end{frame}
+
+\section{Как читать клиническую статью}
+
+\begin{frame}{Заголовок и абстракт статьи}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\linewidth}
+      \includegraphics[width=\linewidth,height=6.4cm,keepaspectratio]{article_title_annot.png}
+    \column{0.42\linewidth}
+      \begin{block}{Johansson et al., 2022}
+        Статья опубликована в Annals of Neurology, DOI 10.1002/ana.26291.\\
+        Исследование Park-in-Shape является двойным слепым РКИ с участием 130 пациентов.
+      \end{block}
+      \small Структура PICO включает популяцию, вмешательство, сравнение и исход. Абстракт содержит рубрики Objective, Methods, Results и Interpretation.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Дизайн исследования и контрольная группа}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.46\linewidth}
+      \includegraphics[width=\linewidth,height=6.4cm,keepaspectratio]{article_methods_annot.png}
+    \column{0.46\linewidth}
+      \begin{block}{Что проверяется}\tiny
+        \begin{itemize}
+          \item Распределение выполнено 1:1.
+          \item Исследование двойное слепое.
+          \item Контрольная группа выполняла растяжку как активный контроль.
+          \item Длительность составила 6 месяцев.
+          \item Три занятия в неделю.
+          \item В абстракте и блок-схеме указаны 25 и 31 пациента; Table 1 приводит 26 и 31.
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Поток участников по CONSORT}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\linewidth}
+      \includegraphics[width=\linewidth,height=6.4cm,keepaspectratio]{article_flow_annot.png}
+    \column{0.46\linewidth}
+      \begin{block}{Проверяемые элементы}
+        130 пациентов исходного исследования Park-in-Shape были приглашены в дополнительное МРТ-исследование. Для дополнительного МРТ-исследования отобрали 57 последовательных совместимых со сканером добровольцев; в группах аэробной нагрузки и растяжки оказались 25 и 31 пациент по абстракту и блок-схеме, а в Table 1 указаны 26 и 31.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Таблица 1 описывает характеристики пациентов}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.42\linewidth}
+      \includegraphics[width=\linewidth,height=6.4cm,keepaspectratio]{article_table1_annot.png}
+    \column{0.55\linewidth}
+      \begin{block}{Порядок чтения}\footnotesize
+        \begin{itemize}
+          \item Таблица описывает сопоставимость групп.
+          \item Проверяются $n$, возраст, пол и тяжесть.
+          \item Приведены $p$-значения.
+          \item Непрерывные признаки описаны средним и SD.
+          \item Категориальные признаки описаны частотами.
+        \end{itemize}
+      \end{block}
+      \footnotesize Случайные различия возможны при корректной рандомизации. Тесты значимости исходных различий не используют как проверку качества рандомизации.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Как читать ящичную диаграмму в статье}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\linewidth}
+      \includegraphics[width=\linewidth]{article_boxplot_annot.png}
+    \column{0.43\linewidth}
+      \begin{block}{Что читается на рисунке}
+        \begin{itemize}
+          \item Медиана и ящик показывают межквартильный размах.
+          \item Усы показывают границы разброса, отдельные точки показывают выбросы.
+          \item Подписи групп и единицы измерения оси указываются обязательно.
+          \item Знак $*$ соответствует сноске $p < 0{,}05$.
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Корреляция связности и подготовленности: $\rho = 0{,}62$, $p = 0{,}003$}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\linewidth}
+      \includegraphics[width=0.7\linewidth]{article_scatter_annot.png}
+    \column{0.42\linewidth}
+      \begin{block}{Как читать диаграмму рассеяния}\scriptsize
+        \begin{itemize}
+          \item Ось $X$ показывает изменение связности DLPFC--RFPN.
+          \item Ось $Y$ показывает изменение VO$_{2}$max.
+          \item Каждая точка соответствует одному пациенту ($n = 21$).
+          \item Линия демонстрирует аппроксимацию, коэффициент $\rho$ показывает силу связи.
+        \end{itemize}
+      \end{block}
+  \end{columns}
+  \begin{block}{Обозначения}\tiny
+    $\rho$ — коэффициент корреляции Спирмена; $p$ — $p$-значение; $n$ — число пациентов.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Как результат расположен в тексте статьи}
+  \centering\includegraphics[width=0.94\linewidth]{article_result_text_annot.png}
+  \vspace{0.2cm}
+  \begin{block}{Порядок элементов}
+    Сообщение результата содержит эффект, коэффициент, $p$-значение, объём выборки и ссылку на рисунок. В статье указаны $\rho = 0{,}62$, $p = 0{,}003$, $n = 21$ и ссылка на рисунок 5C.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Ограничения в разделе обсуждения}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\linewidth}
+      \includegraphics[width=\linewidth]{article_limits_annot.png}
+      \par\vspace{0.25cm}
+      \includegraphics[width=\linewidth]{article_multiple_annot.png}
+    \column{0.48\linewidth}
+      \begin{block}{Что отмечается}\footnotesize
+        \begin{itemize}
+          \item Подгруппа МРТ формировалась без случайного отбора.
+          \item Анализы носят поисковый характер.
+          \item Имеются множественные сравнения.
+          \item Выводы ограничены ранней стадией болезни Паркинсона.
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Дизайн исследования определяет силу вывода}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.45\linewidth}
+      \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{evidence_pyramid.png}
+    \column{0.53\linewidth}
+      \begin{block}{От менее информативных дизайнов к более информативным}\footnotesize
+        \begin{itemize}
+          \item Исследование случая формулирует гипотезу.
+          \item Исследование случай--контроль оценивает ассоциацию.
+          \item Когортное исследование описывает динамику и частоту событий.
+          \item РКИ обеспечивает контроль факторов.
+          \item Систематический обзор синтезирует результаты исследований.
+        \end{itemize}
+      \end{block}
+      \begin{block}{Оговорка}\tiny
+        Иерархия зависит от вопроса и качества выполнения.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Рандомизация и сокрытие распределения}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\linewidth}
+      \includegraphics[width=\linewidth,height=6.2cm,keepaspectratio]{article_methods_annot.png}
+    \column{0.48\linewidth}
+      \begin{block}{Что проверяется в методе}
+        \begin{itemize}
+          \item В публикации указано распределение 1:1.
+          \item Участники оставались ослеплёнными в отношении альтернативного вмешательства.
+          \item Оценщики были ослеплены.
+          \item Сведения о генерации последовательности и сокрытии распределения (allocation concealment) отсутствуют.
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{ITT-анализ и потери участников}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\linewidth}
+      \includegraphics[width=\linewidth,height=6.2cm,keepaspectratio]{article_flow_annot.png}
+    \column{0.48\linewidth}
+      \begin{block}{Принцип}
+        В статье анализ назван ITT и определён как включение всех пациентов с baseline МРТ независимо от завершения вмешательства; для voxelwise-анализов использованы только полные случаи. Анализ по протоколу исключает нарушителей и может сместить оценку эффекта.
+      \end{block}
+      \small В статье приведены причины выбытия по каждому этапу. Отсутствие таких сведений является поводом для критики.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Статистический план статьи}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\linewidth}
+      \includegraphics[width=\linewidth]{article_stats_methods_annot.png}
+    \column{0.48\linewidth}
+      \begin{block}{Что проверяется}
+        \begin{itemize}
+          \item Описаны первичная конечная точка и модель анализа, например ANCOVA или смешанные эффекты.
+          \item FWE-коррекция применена только на уровне вокаселей; коррекции на множественность исходов не было.
+          \item Указана совокупность пациентов, включённых в анализ.
+          \item Описан способ обработки пропущенных значений.
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Таблица 3 содержит эффект, $g$ Хеджеса и доверительный интервал}
+  \centering\includegraphics[width=0.69\linewidth]{article_table3_annot.png}
+  \vspace{0.1cm}
+  \begin{block}{Как читать таблицу}\tiny
+    Анатомическая область и размер кластера описаны в таблице. $p$-значение скорректировано на ошибку первого рода для семейства гипотез (FWER). Величина эффекта $g$ Хеджеса равна 1,29 при 95\% доверительном интервале [0,65; 1,91].
+  \end{block}
+\end{frame}
+
+\begin{frame}{Рисунок 4: подпись к ящичной диаграмме}
+  \centering\includegraphics[width=0.58\linewidth]{article_fig4_annot.png}
+  \vspace{0.2cm}
+  \begin{block}{Пороги значимости}
+    Сноски $^*p < 0{,}05$ и $^{***}p < 0{,}001$ задают пороги значимости.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Форест-плот показывает эффекты исследований}
+  \centering\includegraphics[width=0.6\linewidth]{forest_schematic.png}
+  \vspace{0.1cm}
+  \begin{block}{Правило чтения}\footnotesize
+    Точка показывает оценку эффекта, линия показывает 95\% доверительный интервал. Вертикальная линия указывает отсутствие эффекта: 0 для разностных мер и 1 для относительных мер: OR, HR и относительного риска RR. Интервал, включающий это значение, не исключает отсутствие эффекта. Ромб показывает объединённую оценку.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Оценка Каплана--Мейера описывает время до события}
+  \centering\includegraphics[width=0.54\linewidth]{km_schematic.png}
+  \vspace{0.1cm}
+  \begin{block}{Что считывается с кривых}\small
+    Медиана времени до события показывает центральное значение. Число пациентов под риском приведено под осью. Вертикальные отметки обозначают цензурирование. Различие кривых дополняется отношением рисков (HR) с 95\% доверительным интервалом.
+  \end{block}
+\end{frame}
+
+\begin{frame}{От статистического результата к клиническому решению}
+  \begin{block}{Показатели клинической интерпретации}
+    \begin{itemize}
+      \item OR описывает отношение шансов исхода. HR описывает отношение мгновенных интенсивностей события среди лиц под риском в модели пропорциональных рисков.
+      \item ARR равен разнице абсолютных рисков между контролем и лечением с указанием направления и горизонта наблюдения. NNT равен $1/|ARR|$ с округлением вверх до целого и относится к этому сравнению, исходу и периоду.
+      \item NNH рассчитывают для одного вредного исхода на том же горизонте. Интервал NNT учитывает неопределённость ARR.
+    \end{itemize}
+  \end{block}
+  \small Клиническая важность определяется абсолютным эффектом и NNT.
+\end{frame}
+
+\begin{frame}{Применимость результата к конкретному пациенту}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\linewidth}
+      \includegraphics[width=\linewidth]{article_applicability_annot.png}
+    \column{0.48\linewidth}
+      \begin{block}{Контрольные вопросы}
+        \begin{itemize}
+          \item Соответствует ли пациент критериям включения?
+          \item Применим ли эффект в другой популяции?
+          \item Каковы ограничения подгруппы МРТ?
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Расширенный чек-лист критического чтения РКИ}
+  \scriptsize
+  \begin{enumerate}
+    \item Дизайн соответствует вопросу PICO.
+    \item Рандомизация и сокрытие распределения описаны.
+    \item Ослепление участников выполнено.
+    \item ITT-анализ и потери участников приведены.
+    \item Таблица 1 описывает сопоставимость групп.
+    \item Первичная конечная точка определена.
+    \item Величина эффекта и 95\% доверительный интервал приведены.
+    \item $p$-значение и множественные сравнения истолкованы.
+    \item Графики содержат подписи и единицы.
+    \item Таблицы регрессии прочитаны.
+    \item Пропущенные данные обработаны.
+    \item Нежелательные явления перечислены.
+    \item Подгруппы определены заранее.
+    \item Ограничения сформулированы.
+    \item Применимость результата оценена.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Ответы чек-листа}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\linewidth}
+      \tiny
+      \begin{enumerate}
+                \item Двойное слепое РКИ при ранней стадии болезни Паркинсона: аэробная нагрузка против растяжки; исходы составляют связность и когнитивный контроль.
+        \item Распределение 1:1, участники ослеплены. Данные о генерации последовательности и сокрытии распределения отсутствуют.
+        \item Ослепление участников и оценщиков указано; контрольную группу составила растяжка как активный контроль.
+        \item Поток участников приведён с числами и причинами выбытия.
+        \item Таблица 1 описывает сопоставимость групп. Малые $p$-значения требуют осторожной интерпретации.
+        \item Первичными исходами были связность сети и когнитивный контроль.
+        \item В таблице 3 $g$ Хеджеса равно 1,29 при 95\% доверительном интервале [0,65; 1,91] для кластера правой DLPFC. Корреляция $\rho = 0{,}62$, $p = 0{,}003$ получена в подгруппе аэробной нагрузки ($n=21$) и носит поисковый характер.
+        \item Часть анализов скорректирована на множественные сравнения, часть поисковая.
+      \end{enumerate}
+    \column{0.48\linewidth}
+      \tiny
+      \begin{enumerate}\setcounter{enumi}{8}
+                \item Графики содержат подписи, единицы и обозначения значимости. Рисунок 5C содержит аннотацию с $\rho$, $p$ и $n$.
+        \item Таблица 3 содержит оценки эффекта и доверительные интервалы.
+        \item Пропуски и исключения в подгруппе МРТ описаны в потоке участников.
+        \item В рассматриваемой публикации систематизированный перечень нежелательных явлений не приведён.
+        \item Подгруппа МРТ не отбиралась случайно; анализы поисковые.
+        \item Ограничения связаны с подгруппой МРТ, поисковыми анализами и множественными сравнениями.
+        \item Применимость ограничена ранней стадией и составом подгруппы МРТ.
+      \end{enumerate}
+  \end{columns}
+\end{frame}
+
+
+\section{ИИ}
+
+\begin{frame}{Риск недостоверной генерации}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.92\linewidth}
+      \begin{block}{Недостоверная генерация}
+        ИИ может уверенно описывать несуществующие функции и неверные методы.
+      \end{block}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{block}{Требование}
+    Код или метод, предложенный ИИ, сначала проверяется на учебном наборе, затем сверяется с документацией.
+  \end{block}
+\end{frame}
+
+\begin{frame}{ИИ служит вспомогательным инструментом}
+  \begin{itemize}
+    \item ИИ помогает объяснить таблицу и подготовить шаблон анализа.
+    \item Интерпретацию результата выполняет исследователь.
+  \end{itemize}
+  \begin{block}{Возможности Jamovi}
+    По состоянию на 2026 год официальный ИИ-помощник в классическом Jamovi отсутствует. Сторонний модуль askLLM доступен по адресу \url{\AskLLMURL}; в заседании он не демонстрируется.
+  
+    \par\vspace{0.1cm}\centering\qrcode[height=1.4cm]{\AskLLMURL}
+\end{block}
+\end{frame}
+
+\section{Итоги}
+
+\begin{frame}{Три основных вывода заседания}
+  \begin{enumerate}
+    \item \textbf{Jamovi обеспечивает базовый анализ без программирования}: импорт, описание, тесты и графики.
+    \item \textbf{Принцип чтения $p$-значения и доверительного интервала сохраняется во всех таблицах}.
+    \item \textbf{Выбор критерия определяется вопросом, типом данных, дизайном и предпосылками модели}.
+  \end{enumerate}
+  \begin{block}{Дополнительно}
+    Датасет и презентация находятся в репозитории заседания. Вопросы задаются сейчас.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Литература и источники}
+  \footnotesize
+  \begin{columns}[T,onlytextwidth]
+    \column{0.32\linewidth}
+      \textbf{Основные}\\
+      Vu J., Harrington D. Introductory Statistics for the Life and Biomedical Sciences. OpenIntro, 2021.\\
+      Петри А., Сэбин К. Наглядная медицинская статистика. ГЭОТАР-Медиа, 2021.\\
+      Гланц С. Медико-биологическая статистика. Практика, 1999.\\
+      Документация Jamovi: \url{https://docs.jamovi.org}
+    \column{0.34\linewidth}
+      \textbf{Байесовский статистический вывод}\\
+      Rouder J. et al. Bayesian $t$ tests. Psychon Bull Rev, 2009.\\
+      Kruschke J. Bayesian estimation supersedes the $t$ test. J Exp Psychol Gen, 2013.\\
+      Wagenmakers E.-J. et al. Bayesian inference for psychology. Part I--II, 2018.\\
+      Greenland S. et al. Guide to misinterpretations. Eur J Epidemiol, 2016.\\
+      Локальные файлы: \texttt{literature/}
+    \column{0.32\linewidth}
+      \textbf{Чтение статьи}\\
+      Hopewell S., Chan A.-W., Collins G. S., et al. CONSORT 2025 statement. BMJ, 2025;389:e081123.\\
+      von Elm E. et al. STROBE Statement. PLoS Med, 2007.\\
+      Greenhalgh T. How to Read a Paper. BMJ, 1997.\\
+      Johansson M. et al. Aerobic Exercise in Parkinson's Disease. Ann Neurol, 2022.\\
+      Датасет: UCI Heart Disease (1989)
+  \end{columns}
+\end{frame}
+
+\workshopcontacts
+
+\end{document}

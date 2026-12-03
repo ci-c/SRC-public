@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" width="560" height="120" role="img" aria-labelledby="title desc">
+  <title id="title">СНК каф. МИиФ — кафедры медицинской информатики и физики</title>
+  <desc id="desc">Знак с ROC-кривой, сокращённое название крупным шрифтом Century Gothic и полное название в качестве подстрочника.</desc>
+  <g transform="translate(10,10)" fill="none">
+    <rect x="3" y="3" width="94" height="94" stroke="#013362" stroke-width="6"/>
+    <path d="M3 97C6 45 45 6 97 3Z" fill="#013362" stroke="none"/>
+  </g>
+  <text x="122" y="58" font-family="Century Gothic, sans-serif" font-size="56" font-weight="bold" fill="#013362" letter-spacing="1">СНК</text>
+  <text x="250" y="58" font-family="Century Gothic, sans-serif" font-size="38" font-weight="bold" fill="#013362" letter-spacing="0.5">каф. МИиФ</text>
+  <text x="123" y="88" font-family="Century Gothic, sans-serif" font-size="17" fill="#1971C2">кафедры медицинской информатики и физики</text>
+</svg>

@@ -1,0 +1,221 @@
+% Переиспользуемая сборка «знак + подпись» для материалов СНК. Версия 2 (декабрь 2026).
+% Подключение: \usepackage{snk-lockup} после fontspec/graphicx/xcolor
+% и после \input{../generated/brandinfo}.
+%
+% Что изменилось в версии 2:
+%   * знак: оси в виде буквы «Г», ROC-кривая, линза (выигрыш над случайным угадыванием), рабочая точка;
+%   * палитра совпадает с фирменным стилем СЗГМУ (основной синий #092A6D и его тона);
+%   * название в подписи набирается прямо в TeX шрифтом Century Gothic, поэтому готовые
+%     файлы snk-logo-*-lockup.pdf больше не нужны; размеры строк считаются от стороны знака;
+%   * варианты цвета: primary, white, black, mono, monowhite, signal, signalwhite
+%     (вариант accent убран);
+%   * добавлены язык подписи (\snklang), иконка (\snkicon) и логотип университета
+%     (\snkunilogo, \snkwithuni).
+%
+% Основной макрос:
+%   \snklogo[вариант]{ширина знака}{режим}
+% Варианты: primary, white, black, mono, monowhite, signal, signalwhite.
+%   primary    цвет на светлом фоне (основной вариант);
+%   white      цвет на основном синем фоне: белые линии, светлая линза;
+%   black      одна краска #111111; mono -- чистый чёрный;
+%   monowhite  одна белая краска;
+%   signal, signalwhite -- то же, что primary и white, но с коралловой точкой.
+%              Коралловый цвет не входит в фирменный стиль СЗГМУ; по решению владельца
+%              проекта вариант сохраняется.
+% Режимы: 0 -- только знак; 1 -- краткое название; 2 -- краткое + пояснение;
+%         3 -- краткое + пояснение с указанием вуза.
+%
+% Дополнительно:
+%   \snkmark[вариант]{ширина}              -- только знак;
+%   \snkicon[signal]{ширина}               -- иконка (плитка) для аватаров и центра QR;
+%   \snklogolockup[вариант]{ширина}        -- «знак + краткое название», подгоняется под ширину;
+%   \snklockup[вариант]{ширина знака}{x}   -- режим 2 (второй размер оставлен для совместимости);
+%   \snklang{ru} или \snklang{en}          -- язык подписи (по умолчанию ru);
+%   \snkunilogo[вариант]{высота}           -- логотип университета (официальный файл, без изменений);
+%   \snkwithuni[вариант]{высота знака и логотипа}{режим} -- подпись слева, логотип справа;
+%                                              подстрочник укладывается в ширину двух строк подписи.
+\ProvidesPackage{snk-lockup}[2026/12/02 SNK lockup v2]
+
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{fontspec}
+
+\makeatletter
+\@ifundefined{snkfont}{\newfontfamily\snkfont{Century Gothic}[AutoFakeSlant=0.2]}{}
+
+% ---------- палитра: основной синий СЗГМУ и его тона из фирменного стиля ----------
+\definecolor{snkblue}{HTML}{092A6D}       % основной синий
+\definecolor{snkaccent}{HTML}{2E57B4}     % оттенок 1: линза, заголовки, акцент
+\definecolor{snktone}{HTML}{5270B4}       % оттенок 2: подстрочники на светлом
+\definecolor{snklight}{HTML}{9BB8FD}      % оттенок 3: на основном синем
+\definecolor{snkpale}{HTML}{CEDCFD}       % оттенок 4: подложки и линии
+\definecolor{snkgray}{HTML}{939694}       % вспомогательный серый
+\definecolor{snkgraylight}{HTML}{D5D4D0}  % оттенок серого
+\definecolor{snksignal}{HTML}{E5401C}     % расширение: коралловый на светлом
+\definecolor{snksignallight}{HTML}{FF6B47}% расширение: коралловый на синем
+
+% ---------- цвета подписи по вариантам: основной / подстрочник ----------
+\definecolor{snk@main@primary}{HTML}{092A6D}
+\definecolor{snk@sub@primary}{HTML}{5270B4}
+\definecolor{snk@main@signal}{HTML}{092A6D}
+\definecolor{snk@sub@signal}{HTML}{5270B4}
+\definecolor{snk@main@white}{HTML}{FFFFFF}
+\definecolor{snk@sub@white}{HTML}{9BB8FD}
+\definecolor{snk@main@signalwhite}{HTML}{FFFFFF}
+\definecolor{snk@sub@signalwhite}{HTML}{9BB8FD}
+\definecolor{snk@main@black}{HTML}{111111}
+\definecolor{snk@sub@black}{HTML}{666666}
+\definecolor{snk@main@mono}{HTML}{000000}
+\definecolor{snk@sub@mono}{HTML}{000000}
+\definecolor{snk@main@monowhite}{HTML}{FFFFFF}
+\definecolor{snk@sub@monowhite}{HTML}{FFFFFF}
+
+% варианты на тёмном фоне: для них берётся белый файл логотипа университета
+\@namedef{snk@dark@white}{}
+\@namedef{snk@dark@signalwhite}{}
+\@namedef{snk@dark@monowhite}{}
+
+% ---------- язык и тексты подписи ----------
+\providecommand{\SNKNameEN}{Department of Medical Informatics and Physics}
+\providecommand{\SNKUniversityEN}{NWSMU n.a. I.I. Mechnikov}
+\def\snk@ru{ru}
+\def\snk@lang{ru}
+\newcommand{\snklang}[1]{\def\snk@lang{#1}}
+
+% доли стороны знака M: строка 1, строка 2, подстрочник
+\newcommand{\snk@settext}{%
+  \ifx\snk@lang\snk@ru
+    \def\snk@linea{СНК кафедры}\def\snk@lineb{МИиФ}%
+    \def\snk@suba{\SNKName}\def\snk@subb{\SNKUniversity}%
+    \def\snk@fa{0.2655}\def\snk@fb{0.3245}\def\snk@fs{0.07}%
+  \else
+    \def\snk@linea{Student Research Circle}\def\snk@lineb{Medical Informatics}%
+    \def\snk@suba{\SNKNameEN}\def\snk@subb{\SNKUniversityEN}%
+    \def\snk@fa{0.2124}\def\snk@fb{0.2596}\def\snk@fs{0.07}%
+  \fi}
+
+\newlength{\snklockuph}
+\newlength{\snk@M}
+\newlength{\snk@sza}
+\newlength{\snk@szb}
+\newlength{\snk@szs}
+
+% строка названия (полужирный) и подстрочник; невидимая «распорка» задаёт одинаковые
+% верхний и нижний выносы, поэтому высота блока не зависит от букв в строке
+\newcommand{\snk@name}[3]{%
+  \hbox{\fontsize{#1}{#1}\selectfont\snkfont\bfseries\upshape\color{snk@main@#2}%
+    \vrule width 0pt height 0.78#1 depth 0.22#1\relax #3}}
+\newcommand{\snk@sub}[3]{%
+  \hbox{\fontsize{#1}{#1}\selectfont\snkfont\mdseries\upshape\color{snk@sub@#2}%
+    \vrule width 0pt height 0.78#1 depth 0.22#1\relax #3}}
+
+\newcommand{\snkmark}[2][primary]{%
+  \includegraphics[width=#2]{snk-logo-#1.pdf}%
+}
+
+% иконка: плитка без осей и кривой, читается от 16 px
+\newcommand{\snkicon}[2][]{%
+  \includegraphics[width=#2]{snk-icon\ifx\relax#1\relax\else-#1\fi.pdf}%
+}
+
+% #1 вариант, #2 ширина знака, #3 не используется (оставлен для совместимости), #4 режим.
+% Знак и текстовый блок равны по высоте; текст стоит правее знака на 0,28 M.
+\newlength{\snk@tw}
+\newsavebox{\snk@boxa}
+\newsavebox{\snk@boxb}
+% подстрочник переносится по ширине более длинной из двух строк подписи
+\newcommand{\snk@subp}[4]{%
+  \parbox[t]{#1}{\fontsize{#2}{#2}\selectfont\snkfont\mdseries\upshape
+    \color{snk@sub@#3}\raggedright #4}}
+
+\newcommand{\snkstacked}[4]{%
+  \snk@settext
+  \setlength{\snk@M}{#2}%
+  \setlength{\snklockuph}{\snk@M}%
+  \setlength{\snk@sza}{\snk@fa\snk@M}%
+  \setlength{\snk@szb}{\snk@fb\snk@M}%
+  \setlength{\snk@szs}{\snk@fs\snk@M}%
+  \ifdim\snk@szs<8pt \setlength{\snk@szs}{8pt}\fi
+  \sbox{\snk@boxa}{\snk@name{\snk@sza}{#1}{\snk@linea}}%
+  \sbox{\snk@boxb}{\snk@name{\snk@szb}{#1}{\snk@lineb}}%
+  \setlength{\snk@tw}{\wd\snk@boxa}%
+  \ifdim\wd\snk@boxb>\snk@tw \setlength{\snk@tw}{\wd\snk@boxb}\fi
+  \hbox{%
+    \includegraphics[width=\snk@M]{snk-logo-#1.pdf}%
+    \hskip 0.28\snk@M
+    \vbox to \snk@M{\boxmaxdepth=0pt \offinterlineskip
+      \ifnum#4>1 \else\vfill\fi
+      \usebox{\snk@boxa}%
+      \vskip 0.06\snk@M
+      \usebox{\snk@boxb}%
+      \vfill
+      \ifnum#4>1 \snk@subp{\snk@tw}{\snk@szs}{#1}{\snk@suba}\fi
+      \ifnum#4>2 \vskip 0.025\snk@M \snk@subp{\snk@tw}{\snk@szs}{#1}{\snk@subb}\fi
+    }%
+  }%
+}
+
+\newcommand{\snklogo}[3][primary]{%
+  \ifcase#3\relax
+    \snkmark[#1]{#2}%
+  \or
+    \snkstacked{#1}{#2}{0pt}{1}%
+  \or
+    \snkstacked{#1}{#2}{0pt}{2}%
+  \or
+    \snkstacked{#1}{#2}{0pt}{3}%
+  \else
+    \snkmark[#1]{#2}%
+  \fi
+}
+
+\newcommand{\snklockup}[3][primary]{%
+  \snkstacked{#1}{#2}{#3}{2}%
+}
+
+% «знак + краткое название», подгоняется под заданную ширину (знак и текст масштабируются вместе)
+\newsavebox{\snk@box}
+\newcommand{\snklogolockup}[2][primary]{%
+  \sbox{\snk@box}{\snkstacked{#1}{100pt}{0pt}{1}}%
+  \resizebox{#2}{!}{\usebox{\snk@box}}%
+}
+
+% ---------- логотип университета ----------
+% Берётся официальный файл с сайта университета, без изменений (знак зарегистрирован как
+% товарный знак, логотип «единый и неделимый»). Путь без расширения; ищутся .pdf, .png, .jpg.
+% Задаются в brand.env (попадают в brandinfo.tex) или переопределяются в шаблоне:
+%   \newcommand{\SNKUniLogoBase}{../assets/szgmu-logo}             % для светлого фона
+%   \newcommand{\SNKUniLogoWhiteBase}{../assets/szgmu-logo-white}  % для тёмного фона
+\providecommand{\SNKUniLogoBase}{../assets/szgmu-logo-horizontal}
+\providecommand{\SNKUniLogoWhiteBase}{../assets/szgmu-logo-white}
+% #1 путь без расширения, #2 параметры includegraphics
+\newcommand{\snk@unifile}[2]{%
+  \IfFileExists{#1.pdf}{\includegraphics[#2]{#1.pdf}}{%
+  \IfFileExists{#1.png}{\includegraphics[#2]{#1.png}}{%
+  \IfFileExists{#1.jpg}{\includegraphics[#2]{#1.jpg}}{%
+    \PackageWarning{snk-lockup}{University logo file not found: #1.pdf/.png/.jpg}%
+    \fbox{\rule{0pt}{15mm}\scriptsize\snkfont [логотип СЗГМУ]}}}}}
+% \snkunilogo[вариант]{высота}: для вариантов на тёмном фоне берётся файл для тёмных фонов
+\newcommand{\snk@unidispatch}[2]{%
+  \ifcsname snk@dark@#1\endcsname
+    \snk@unifile{\SNKUniLogoWhiteBase}{#2}%
+  \else
+    \snk@unifile{\SNKUniLogoBase}{#2}%
+  \fi}
+\newcommand{\snkunilogo}[2][primary]{\snk@unidispatch{#1}{height=#2}}
+
+% подпись слева, логотип университета справа. Знак и логотип имеют одну высоту #2.
+% Если пара не помещается в строку, она масштабируется целиком с сохранением пропорций.
+\newsavebox{\snk@header}
+\newcommand{\snkwithuni}[3][primary]{%
+  \sbox{\snk@header}{\hbox{%
+    \snkstacked{#1}{#2}{0pt}{#3}%
+    \hskip 0.03\linewidth
+    \snk@unidispatch{#1}{height=#2,keepaspectratio}}}%
+  \noindent\ifdim\wd\snk@header>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\snk@header}}%
+  \else
+    \usebox{\snk@header}%
+  \fi
+}
+\makeatother

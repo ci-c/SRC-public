@@ -1,0 +1,49 @@
+% Базовый LaTeX-шаблон текста СНК. Тестовое заполнение из brand/brand.env.
+\documentclass[a4paper,12pt]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\newfontfamily\snkfont{Century Gothic}
+\definecolor{snkblue}{HTML}{092A6D}
+\graphicspath{{../logo/export/}}
+\input{../generated/brandinfo}
+\usepackage{snk-lockup}
+
+\begin{document}
+
+\begin{center}
+  \snkwithuni[primary]{15mm}{1}\par
+  \vspace{1.2em}
+  {\fontsize{36pt}{42pt}\selectfont\snkfont\bfseries\color{snkblue} \SNKShort\par}
+  \vspace{0.5em}
+  {\Large \SNKEvent\par}
+  \vspace{0.5em}
+  {\normalsize \SNKName\par}
+  \vspace{0.3em}
+  {\normalsize \SNKAuthor, \SNKRole\par}
+\end{center}
+
+\vspace{0.5cm}
+
+\section{Тестовый раздел}
+\SNKTopic\par
+
+\section{Контакты}
+\begin{itemize}
+  \item Telegram СНК: \SNKTelegram
+  \item ВКонтакте: \SNKVK
+  \item Материалы: \SNKRepo
+  \item Контакт старосты: \SNKAuthor.
+    \begin{itemize}
+      \item Telegram: \SNKStarostaTG
+      \item Почта: \SNKEmail
+    \end{itemize}
+  \item Контакт куратора: \SNKCuratorName; \SNKCuratorEmail.
+\end{itemize}
+
+\end{document}

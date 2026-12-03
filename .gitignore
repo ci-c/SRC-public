@@ -1,0 +1,27 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+Jamovi_Workshop_Handover.md
+
+# Internal planning and requirements
+TODO.md
+TEXT_REQUIREMENTS.md
+Jamovi_Workshop_Handover.md
+literature/rct.txt
+
+# Brand template build output (ready files live in brand/preview/)
+brand/templates/build/
+
+# Python cache
+__pycache__/
+*.pyc

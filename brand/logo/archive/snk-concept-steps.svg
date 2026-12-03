@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-labelledby="title desc">
+  <title id="title">Альтернативный знак СНК: ступенчатая функция с отметками цензурирования</title>
+  <desc id="desc">Архивный эскиз, не используемый в основном бренде.</desc>
+  <g fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 90H24V72H42V54H60V36H78V18H94" stroke-width="6"/>
+    <path d="M33 65V79M69 29V43M86 11V25" stroke-width="4"/>
+  </g>
+</svg>
