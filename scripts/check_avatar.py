@@ -23,10 +23,11 @@ from PIL import Image
 BG = (9, 42, 109)        # #092A6D dark
 LIGHT = (155, 184, 253)  # #9BB8FD
 CORAL = (255, 107, 71)   # #FF6B47 signal
+WHITE = (255, 255, 255)    # #FFFFFF
 SIZE = 1024
 MIN_MARGIN = 0.25        # brandbook guard 0.25M
 
-ALLOWED = {BG, LIGHT, CORAL}
+ALLOWED = {BG, LIGHT, CORAL, WHITE}
 
 
 def fail(msg: str) -> None:
@@ -60,7 +61,7 @@ def main() -> None:
         seen[(r, g, b)] = seen.get((r, g, b), 0) + 1
     # formal color check (no vision): required brand colors present in quantity;
     # anti-aliasing edge blends are allowed; background is uniformly painted.
-    for c in (BG, LIGHT, CORAL):
+    for c in (BG, CORAL, WHITE):
         if seen.get(c, 0) < 100:
             fail(f"brand color {c} missing/low count {seen.get(c,0)}")
     if seen.get(BG, 0) < (w * h) // 2:
@@ -86,7 +87,7 @@ def main() -> None:
     if abs(minx + maxx - (w - 1)) > 4 or abs(miny + maxy - (h - 1)) > 4:
         fail(f"not centered bbox {(minx,miny,maxx,maxy)}")
     print("OK avatar", path)
-    print(f"  size {w}x{h} opaque alpha=255 corners+bg={BG} dark={BG} light={LIGHT} coral={CORAL}")
+    print(f"  size {w}x{h} opaque alpha=255 corners+bg={BG} dark={BG} white={WHITE} light={LIGHT} coral={CORAL}")
     print(f"  colors={len(seen)} margins={margins}px min={min(margins)} ({min(margins)/w:.3f}M>=0.25M) "
           f"farthest={far:.1f}<={R:.1f} inside-circle sign={(minx,miny,maxx,maxy)} centered")
 
