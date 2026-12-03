@@ -34,7 +34,7 @@
 - Программа Jamovi: <https://www.jamovi.org/>.
 - Источник данных: [UCI Heart Disease, dataset 45](https://archive.ics.uci.edu/dataset/45/heart+disease), DOI [10.24432/C52P4X](https://doi.org/10.24432/C52P4X).
 - Набор данных UCI Heart Disease: <https://archive.ics.uci.edu/dataset/45/heart+disease>.
-- Репозиторий заседания: <https://github.com/ci-c/SNK-jamovi>. 
+- Репозиторий заседания: <https://github.com/ci-c/SRC-public>. 
 
 ## СНК кафедры медицинской информатики и физики
 
