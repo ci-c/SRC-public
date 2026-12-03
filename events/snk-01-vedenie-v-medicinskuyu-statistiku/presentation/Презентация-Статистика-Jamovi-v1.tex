@@ -3,9 +3,11 @@
 \documentclass[aspectratio=169]{beamer}
 
 \makeatletter
-\def\input@path{{theme/}}
+\def\input@path{{theme/}{../../../brand/templates/}{../../../brand/generated/}}
 \makeatother
 \usetheme{SZGMU}
+\usepackage{snk-lockup}
+\input{brandinfo}
 
 \usepackage{fontspec}
 \defaultfontfeatures{Ligatures=TeX}
@@ -24,7 +26,7 @@
 \hypersetup{pdftitle={Введение в медицинскую статистику},
   pdfauthor={Проханин И.Р.}, hidelinks}
 
-\graphicspath{{assets/}}
+\graphicspath{{assets/}{../../../brand/logo/export/}}
 
 % -----------------------------------------------------------------------------
 % Тип слайда «полноэкранный скриншот» (только для этой презентации)
@@ -72,14 +74,14 @@
       \color{white}%
       \vfill
       \begin{center}
-        \includegraphics[width=0.55\textwidth]{logo_h_white.png}\par\vspace{1.2em}
+        \snklogolockup[signalwhite]{0.55\textwidth}\par\vspace{1.2em}
         {\large\bfseries Введение в медицинскую статистику\par}
         \vspace{0.8em}
         {\scriptsize Проханин Иван Русланович\par}
         \vspace{0.15em}
         {\scriptsize староста СНК кафедры медицинской информатики и физики\par}
         \vspace{0.15em}
-        {\scriptsize Совместно со СНК кафедры педиатрии и детской кардиологии СЗГМУ им. И.И. Мечникова\par}
+        {\scriptsize Совместно со СНК кафедры педиатрии и детской кардиологии\par}
         \vspace{0.4em}
         {\scriptsize Санкт-Петербург, 2026\par}
       \end{center}
@@ -100,7 +102,7 @@
       \vskip0.6em%
       \hbox to \paperwidth{%
         \hskip2em%
-        \includegraphics[width=0.35\textwidth]{logo_h_white.png}%
+        \snklogolockup[signalwhite]{0.35\textwidth}%
         \hfill%
         {\small\raisebox{0.4cm}{www.szgmu.ru}}%
         \hskip2em%

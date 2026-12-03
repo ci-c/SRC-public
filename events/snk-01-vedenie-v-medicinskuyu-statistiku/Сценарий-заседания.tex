@@ -4,6 +4,10 @@
 \setmainfont{Times New Roman}
 \usepackage[main=russian,english]{babel}
 \usepackage[margin=2cm]{geometry}
+\makeatletter\def\input@path{{../../brand/templates/}{../../brand/generated/}}\makeatother
+\usepackage{snk-lockup}
+\input{brandinfo}
+\graphicspath{{../../brand/logo/export/}}
 \usepackage[most]{tcolorbox}
 \usepackage{enumitem}
 \usepackage{hyperref}
@@ -30,6 +34,7 @@
 \begin{document}
 
 \begin{center}
+\snklogolockup[signal]{0.55\textwidth}\par\vspace{0.6em}
 {\Large\bfseries Сценарий заседания СНК\\
 «Введение в медицинскую статистику»}
 \end{center}
