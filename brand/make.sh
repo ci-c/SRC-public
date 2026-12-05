@@ -70,45 +70,56 @@ generate_logos() {
   # Знаки версии 2 поставляются готовыми в logo/export (snk-logo-<variant>.pdf,
   # snk-icon*.pdf) с исходниками SVG в logo/export/web. Версия 1 перенесена в
   # logo/archive/v1. Здесь НЕ пересобираем v2, чтобы не затирать готовые знаки.
-  # Пересобирается только QR-плитка для аватаров из исходника snk-logo-qr.svg.
+  # Пересобирается только белый квадрат со знаком для центра QR из snk-logo-qr.svg.
   rsvg-convert -w 512 -h 512 logo/snk-logo-qr.svg -o logo/export/snk-icon-qr-512.png
 }
 
+render_qr() {
+  local python
+  python=$(cd ../scripts/qr && pwd)/.venv/bin/python
+  "${python}" ../scripts/qr/generate.py "$1" "$2" "assets/qr-$1.png" "assets/qr-$1-logo.png"
+  "${python}" ../scripts/qr/generate.py --dark "$1" "$2" "assets/qr-$1-dark.png" "assets/qr-$1-logo-dark.png"
+}
+
 make_special_qr() {
-  local name=$1 url=$2 label=$3 width overlay
+  local name=$1 url=$2 label=$3 bg dark_bg frame accent font
   if [[ "${url}" == https://example.invalid/* || "${url}" == *PLACEHOLDER* || -z "${url}" ]]; then
-    cat > "assets/qr-${name}-placeholder.svg" <<EOF
+    bg=$(python3 -c 'import json; print(json.load(open("../scripts/qr/config.json"))["placeholder"]["background"])')
+    dark_bg=$(python3 -c 'import json; print(json.load(open("../scripts/qr/config.json"))["dark"]["colorLight"])')
+    frame=$(python3 -c 'import json; print(json.load(open("../scripts/qr/config.json"))["placeholder"]["frame"])')
+    accent=$(python3 -c 'import json; print(json.load(open("../scripts/qr/config.json"))["placeholder"]["accent"])')
+    font=$(python3 -c 'import json; print(json.load(open("../scripts/qr/config.json"))["placeholder"]["font"])')
+    for pair in "light:${bg}:qr-${name}-placeholder.svg:qr-${name}-logo.png" \
+                "dark:${dark_bg}:qr-${name}-placeholder-dark.svg:qr-${name}-logo-dark.png"; do
+      local theme theme_bg svg png
+      IFS=: read -r theme theme_bg svg png <<< "${pair}"
+      cat > "assets/${svg}" <<EOF
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
-  <rect x="0" y="0" width="600" height="600" fill="#E6E6E6"/>
-  <rect x="16" y="16" width="568" height="568" fill="none" stroke="#013362" stroke-width="12"/>
-  <text x="300" y="330" text-anchor="middle" font-family="Century Gothic, sans-serif"
-        font-size="100" font-weight="bold" fill="#013362">${label}</text>
+  <rect x="0" y="0" width="600" height="600" fill="${theme_bg}"/>
+  <rect x="36" y="36" width="528" height="528" fill="none" stroke="${frame}" stroke-width="12"/>
+  <circle cx="300" cy="150" r="24" fill="${accent}"/>
+  <text x="300" y="360" text-anchor="middle" font-family="${font}"
+        font-size="100" font-weight="bold" fill="${frame}">${label}</text>
 </svg>
 EOF
-    rsvg-convert -w 600 -h 600 "assets/qr-${name}-placeholder.svg" -o "assets/qr-${name}-logo.png"
+      rsvg-convert -w 600 -h 600 "assets/${svg}" -o "assets/${png}"
+    done
     return
   fi
-  qrencode -l H -s 8 -m 2 -o "assets/qr-${name}.png" "${url}"
-  width=$(magick identify -format '%w' "assets/qr-${name}.png")
-  overlay=$((width * 22 / 100))
-  magick "assets/qr-${name}.png" \
-    \( logo/export/snk-icon-qr-512.png -resize "${overlay}x${overlay}" \) \
-    -gravity center -composite "assets/qr-${name}-logo.png"
-  zbarimg --quiet --raw "assets/qr-${name}-logo.png" > /dev/null
+  render_qr "${name}" "${url}"
 }
 
 generate_qr() {
-  local name url width overlay
+  local name url
+  if [[ ! -x ../scripts/qr/.venv/bin/python ]]; then
+    echo "Нужны зависимости QR: cd ../scripts/qr && uv venv && uv pip install -r requirements.txt" >&2
+    exit 1
+  fi
+  rsvg-convert -w 512 -h 512 logo/snk-logo-qr.svg -o logo/export/snk-icon-qr-512.png
   for pair in "tg:${SNK_TELEGRAM}" "vk:${SNK_VK}" "repo:${SNK_REPO}"; do
     name=${pair%%:*}
     url=${pair#*:}
-    qrencode -l H -s 8 -m 2 -o "assets/qr-${name}.png" "${url}"
-    width=$(magick identify -format '%w' "assets/qr-${name}.png")
-    overlay=$((width * 22 / 100))
-    magick "assets/qr-${name}.png" \
-      \( logo/export/snk-icon-qr-512.png -resize "${overlay}x${overlay}" \) \
-      -gravity center -composite "assets/qr-${name}-logo.png"
-    zbarimg --quiet --raw "assets/qr-${name}-logo.png" > /dev/null
+    render_qr "${name}" "${url}"
   done
   make_special_qr form "${SNK_FORM_URL}" FORM
   make_special_qr faq "${SNK_FAQ_URL}" FAQ
@@ -117,7 +128,7 @@ generate_qr() {
 
 compile_templates() {
   local tex pages
-  for tex in announcement-a4 post-portrait post-square presentation article document-a4 meeting-protocol brandbook poster-a4-v0 poster-a4-v1 poster-a4-v2 poster-a4-v3 poster-a4-v4 snk-faq; do
+  for tex in announcement-a4 post-portrait post-square presentation article document-a4 meeting-protocol brandbook poster-a4-v0 poster-a4-v1 poster-a4-v2 poster-a4-v3 poster-a4-v4; do
     (
       cd templates
       lualatex -interaction=nonstopmode -halt-on-error -output-directory=build "${tex}.tex" > /dev/null
@@ -127,6 +138,14 @@ compile_templates() {
     )
     cp "templates/build/${tex}.pdf" "preview/${tex}.pdf"
   done
+
+  # FAQ-исходник лежит в корневой папке faq/, сборка идёт оттуда.
+  (
+    cd ../faq
+    lualatex -interaction=nonstopmode -halt-on-error -output-directory=../brand/templates/build snk-faq.tex > /dev/null
+    lualatex -interaction=nonstopmode -halt-on-error -output-directory=../brand/templates/build snk-faq.tex > /dev/null
+  )
+  cp "templates/build/snk-faq.pdf" "preview/snk-faq.pdf"
 
   python3 ../scripts/post_pdf_to_images.py --pdf-dir preview --out-dir preview > /dev/null
 

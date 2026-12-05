@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-labelledby="title desc">
-  <title id="title">Знак СНК для центра QR-кода</title>
-  <desc id="desc">Белый квадрат с чётко читаемым знаком СНК для наложения на QR-код.</desc>
-  <rect x="0" y="0" width="100" height="100" fill="#FFFFFF"/>
-  <g transform="translate(8,8) scale(0.84)">
-    <rect x="3" y="3" width="94" height="94" fill="none" stroke="#013362" stroke-width="6"/>
-    <path d="M3 97C6 45 45 6 97 3Z" fill="#013362"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+  <title id="title">snk-icon-signal для центра QR-кода</title>
+  <desc id="desc">Белый квадрат с сигнал-иконкой СНК версии 2: тёмная плитка, светлый знак и коралловая точка.</desc>
+  <rect x="0" y="0" width="120" height="120" fill="#FFFFFF"/>
+  <g transform="translate(6,6) scale(0.9)">
+    <rect x="0.000" y="0.000" width="120.000" height="120.000" rx="26.400" fill="#092A6D"/>
+    <path d="M22.800,97.200C22.800,43.632 43.632,22.800 97.200,22.800Z" fill="#9BB8FD"/>
+    <circle cx="39.912" cy="39.912" r="15.000" fill="#FF6B47"/>
   </g>
 </svg>

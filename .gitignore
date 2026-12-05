@@ -22,6 +22,9 @@ literature/rct.txt
 # Brand template build output (ready files live in brand/preview/)
 brand/templates/build/
 
+# QR generator virtual environment (cd scripts/qr && uv venv && uv pip install -r requirements.txt)
+scripts/qr/.venv/
+
 # Python cache
 __pycache__/
 *.pyc

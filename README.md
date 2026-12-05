@@ -54,10 +54,15 @@
 | `data/DATA_DICTIONARY.md` | Словарь переменных и описание бинаризации `target` |
 | `docs/STATISTICAL_ACCURACY.md` | Критерии статистической точности |
 | `docs/RELEASE_CHECKLIST.md` | Контрольный список выпуска |
+| `faq/` | FAQ: страница для GitHub, исходник и печатная версия |
 | `scripts/check_slides.py` | Проверка соответствия номеров и заголовков слайдов |
 | `scripts/check_sync.py` | Проверка текста сценария против PDF |
 | `scripts/lint_texts.py` | Формальные и содержательные проверки текстов |
 | `scripts/verify_bf.py` | Воспроизведение байесовских факторов |
+| `scripts/qr/config.json` | Параметры стиля QR-кодов |
+| `scripts/qr/generate.py` | Генерация стильных QR через `segno` |
+| `scripts/qr/requirements.txt` | Зависимости генератора QR |
+| `scripts/check_qr.py` | Проверка QR: пиксели, тихая зона, декодирование |
 | `literature/` | Локальные копии литературы и описание источников |
 | `brand/README.md` | Описание бренд-системы, палитры и сборки шаблонов |
 | `brand/YANDEX_FORM.md` | Состав анкеты в Яндекс Формах, логика полей и настройки |
@@ -81,7 +86,7 @@
 
 ## Сборка
 
-Для сборки требуется LuaLaTeX и шрифт Times New Roman. Каждый файл собирается двумя последовательными вызовами `lualatex`.
+Для сборки требуется LuaLaTeX и шрифт Times New Roman. Для QR-кодов нужны `uv`, `zbarimg` и зависимости из `scripts/qr/requirements.txt`: `cd scripts/qr && uv venv && uv pip install -r requirements.txt`. Каждый файл собирается двумя последовательными вызовами `lualatex`.
 
 ```bash
 cd presentation

@@ -12,8 +12,11 @@
 \hypersetup{hidelinks}
 \definecolor{snkblue}{HTML}{092A6D}
 \definecolor{snkaccent}{HTML}{2E57B4}
-\graphicspath{{../logo/export/}{../assets/}}
-\input{../generated/brandinfo}
+\graphicspath{{../brand/logo/export/}{../brand/assets/}}
+\input{../brand/generated/brandinfo}
+\makeatletter
+\def\input@path{{../brand/templates/}}
+\makeatother
 \usepackage{snk-lockup}
 \pagestyle{empty}
 \sloppy
